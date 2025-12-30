@@ -1,0 +1,46 @@
+name: Supabase Keep Alive (Multi Projects)
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ping Supabase projects
+        run: |
+          projects=(
+            "YANNICK|${SUPABASE_URL_YANNICK}|${SUPABASE_KEY_YANNICK}"
+            "THUMBL|${SUPABASE_URL_THUMBL}|${SUPABASE_KEY_THUMBL}"
+            "CASHX|${SUPABASE_URL_CASHX}|${SUPABASE_KEY_CASHX}"
+            "PAVELCONNECT|${SUPABASE_URL_PAVELCONNECT}|${SUPABASE_KEY_PAVELCONNECT}"
+            "QUOTTE|${SUPABASE_URL_QUOTTE}|${SUPABASE_KEY_QUOTTE}"
+          )
+
+          for project in "${projects[@]}"; do
+            IFS="|" read -r name url key <<< "$project"
+            echo "Pinging $name → $url"
+
+            curl -s -o /dev/null -w "%{http_code}\n" \
+              "$url/rest/v1/?select=*" \
+              -H "apikey: $key" \
+              -H "Authorization: Bearer $key"
+          done
+        env:
+          SUPABASE_URL_YANNICK: ${{ secrets.SUPABASE_URL_YANNICK }}
+          SUPABASE_KEY_YANNICK: ${{ secrets.SUPABASE_KEY_YANNICK }}
+
+          SUPABASE_URL_THUMBL: ${{ secrets.SUPABASE_URL_THUMBL }}
+          SUPABASE_KEY_THUMBL: ${{ secrets.SUPABASE_KEY_THUMBL }}
+
+          SUPABASE_URL_CASHX: ${{ secrets.SUPABASE_URL_CASHX }}
+          SUPABASE_KEY_CASHX: ${{ secrets.SUPABASE_KEY_CASHX }}
+
+          SUPABASE_URL_PAVELCONNECT: ${{ secrets.SUPABASE_URL_PAVELCONNECT }}
+          SUPABASE_KEY_PAVELCONNECT: ${{ secrets.SUPABASE_KEY_PAVELCONNECT }}
+
+          SUPABASE_URL_QUOTTE: ${{ secrets.SUPABASE_URL_QUOTTE }}
+          SUPABASE_KEY_QUOTTE: ${{ secrets.SUPABASE_KEY_QUOTTE }}
