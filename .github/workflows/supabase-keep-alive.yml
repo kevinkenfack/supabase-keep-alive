@@ -18,6 +18,7 @@ jobs:
             "CASHX|${SUPABASE_URL_CASHX}|${SUPABASE_KEY_CASHX}"
             "PAVELCONNECT|${SUPABASE_URL_PAVELCONNECT}|${SUPABASE_KEY_PAVELCONNECT}"
             "QUOTTE|${SUPABASE_URL_QOTTE}|${SUPABASE_KEY_QOTTE}"
+            "TROVE|${SUPABASE_URL_TROVE}|${SUPABASE_KEY_TROVE}"
           )
 
           for project in "${projects[@]}"; do
@@ -44,3 +45,6 @@ jobs:
 
           SUPABASE_URL_QOTTE: ${{ secrets.SUPABASE_URL_QOTTE }}
           SUPABASE_KEY_QOTTE: ${{ secrets.SUPABASE_KEY_QOTTE }}
+
+          SUPABASE_URL_TROVE: ${{ secrets.SUPABASE_URL_TROVE }}
+          SUPABASE_KEY_TROVE: ${{ secrets.SUPABASE_KEY_TROVE }}
